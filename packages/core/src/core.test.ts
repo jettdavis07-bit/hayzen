@@ -619,6 +619,64 @@ describe("university grade scales", () => {
     });
   });
 
+  it("ships Bentley University with Brightspace and its undergraduate 4.0 scale", () => {
+    const bentley = getUniversity("bentley");
+    expect(bentley.id).toBe("bentley");
+    expect(() => registerUniversity(bentley)).not.toThrow();
+    expect(lmsHomeUrl(bentley)).toBe("https://brightspace.bentley.edu/d2l/home");
+    expect(isBrightspaceHomeUrl("https://brightspace.bentley.edu/d2l/home", "bentley")).toBe(true);
+    expect(isBrightspaceHomeUrl("https://brightspace.bentley.edu/d2l/login", "bentley")).toBe(
+      false,
+    );
+    expect(configuredProvidersForUniversity("bentley")).toEqual(["brightspace"]);
+    expect(listUniversitySummaries().find((u) => u.id === "bentley")).toMatchObject({
+      drivers: ["brightspace_d2l"],
+      gpaMaximum: 4,
+      capabilities: {
+        lms: true,
+        timetable: false,
+        exams: false,
+        officialGrades: false,
+        degreeAudit: false,
+        singleSso: false,
+      },
+    });
+
+    // Every band in the catalogue starts at its lower bound ("90 to less than 95"), so nothing rounds up.
+    const bands: Array<[string, number, number]> = [
+      ["A", 95, 4],
+      ["A-", 90, 3.7],
+      ["B+", 87, 3.3],
+      ["B", 83, 3],
+      ["B-", 80, 2.7],
+      ["C+", 77, 2.3],
+      ["C", 73, 2],
+      ["C-", 70, 1.7],
+      ["D+", 67, 1.3],
+      ["D", 63, 1],
+      ["D-", 60, 0.7],
+      ["F", 0, 0],
+    ];
+    bands.forEach(([letter, min, points], i) => {
+      expect(universityLetterGrade(min, "bentley")).toBe(letter);
+      expect(bentley.gradePoints[letter]).toBe(points);
+      const above = bands[i - 1];
+      if (above) expect(universityLetterGrade(above[1] - 0.1, "bentley", true)).toBe(letter);
+    });
+    expect(Object.keys(bentley.gradePoints)).toHaveLength(bands.length);
+
+    // The catalogue's own example: A-, B, C+ and F over 12 hours earn 27 quality points. P and U stay out of the GPA.
+    const sim = simulateCgpa(
+      [],
+      ["A-", "B", "C+", "F", "P", "U"].map((expectedGrade) => ({ credits: 3, expectedGrade })),
+      "bentley",
+    );
+    expect(sim).toMatchObject({ projectedGpa: 2.25, gpaScale: 4 });
+    expect(sim.unmappedGrades).toEqual(["P", "U"]);
+    expect(isFailingGrade("U", bentley)).toBe(true);
+    expect(isFailingGrade("D-", bentley)).toBe(false);
+  });
+
   it("offers Waterloo with LEARN and Quest, signing in on the university's ADFS host", () => {
     const waterloo = getUniversity("waterloo");
     expect(waterloo.id).toBe("waterloo");

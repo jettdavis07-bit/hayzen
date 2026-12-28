@@ -292,6 +292,22 @@ const SHERIDAN_GRADE_POINTS: Readonly<Record<string, number>> = {
   F: 0,
 };
 
+/** Bentley's undergraduate catalogue, "Standard Grading": there is no A+. */
+const BENTLEY_GRADE_POINTS: Readonly<Record<string, number>> = {
+  A: 4,
+  "A-": 3.7,
+  "B+": 3.3,
+  B: 3,
+  "B-": 2.7,
+  "C+": 2.3,
+  C: 2,
+  "C-": 1.7,
+  "D+": 1.3,
+  D: 1,
+  "D-": 0.7,
+  F: 0,
+};
+
 /** Schools that round a final percentage to a whole number before converting it to a letter. */
 const ROUNDS_FINAL_PERCENT: ReadonlySet<string> = new Set(["uottawa", "tmu", "sheridan"]);
 
@@ -797,6 +813,43 @@ const BUILTIN_UNIVERSITIES: Record<string, UniversityProfile> = Object.assign(
         // No `examSchedule`: exam times are in Odyssey. No `courseHistory`: students are not authorized to open it.
       },
       // No `audit` yet: its page name is still to be confirmed.
+    },
+    bentley: {
+      id: "bentley",
+      name: "Bentley University",
+      shortName: "Bentley",
+      domain: "bentley.edu",
+      brightspaceOrigin: "https://brightspace.bentley.edu",
+      portalName: "Workday Student",
+      portalUrl: "https://wd503.myworkday.com/bentley/login.htmld",
+      gpaMaximum: 4,
+      courseExample: "CS 230",
+      semesters: ["Spring", "Summer", "Fall"],
+      ssoIdpHost: "login.microsoftonline.com",
+      // Undergraduate defaults; a syllabus can set its own ranges:
+      // https://catalog.bentley.edu/undergraduate/academic-policies-procedures/grading-standards/
+      letterGrades: [
+        ["A", 95],
+        ["A-", 90],
+        ["B+", 87],
+        ["B", 83],
+        ["B-", 80],
+        ["C+", 77],
+        ["C", 73],
+        ["C-", 70],
+        ["D+", 67],
+        ["D", 63],
+        ["D-", 60],
+      ],
+      gradePoints: BENTLEY_GRADE_POINTS,
+      // U (Unsatisfactory) earns no credit and stays out of the GPA.
+      failingGrades: ["F", "U"],
+      lms: {
+        driver: "brightspace_d2l",
+        origin: "https://brightspace.bentley.edu",
+        // The site redirects straight to Microsoft Entra, so there is no SSO button to click.
+      },
+      // No `sis` or `audit`: Bentley runs Workday Student, which has no driver yet.
     },
   },
 );

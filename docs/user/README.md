@@ -91,6 +91,11 @@ To connect later, or to sign in again:
 
    LEARN grades show as percentages, without letters. Final grades show as in Quest, so a Laurier course has a letter and a PD course a code such as CR. They can change until Waterloo makes them official, so sync again after that date. Averages are Hayzen's own calculation by Waterloo's undergraduate rules: any grade below 32 counts as 32, and PD, COOP and WKRPT courses do not count. Because Quest's grades page does not flag repeats, Hayzen counts both attempts of a repeated course in the credits, and your faculty can leave other courses out of your average, so check your unofficial transcript for the official numbers.
 
+   At **Bentley University**, sign in with your Bentley Microsoft account. Hayzen syncs:
+   - **Brightspace** (`brightspace.bentley.edu`) — active courses, assignments, quizzes, live gradebook, announcements, and course content files
+
+   Your Workday Student timetable, official grades and academic progress do not sync yet. Projected letter grades and GPA use Bentley's undergraduate 4.0 scale (A from 95%, D- from 60%; no A+). A syllabus can set different ranges, so check each course's.
+
 ### Import a York timetable
 
 After connecting eClass, open **Calendar → Import York timetable → Read timetable from York**. Sign in if asked, then choose the session in Plot My Timetable. If the table does not appear, copy the nine columns from Course through Room above the visual grid and paste them into Hayzen. Choose **Review classes**.
